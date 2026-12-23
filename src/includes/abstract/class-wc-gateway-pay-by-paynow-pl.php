@@ -410,7 +410,12 @@ abstract class WC_Gateway_Pay_By_Paynow_PL extends WC_Payment_Gateway {
 		}
 
 		if ( parent::is_available() ) {
-			if ( ! $this->gateway || ! $this->gateway->payment_methods() ) {
+			// Keep the method hidden until the API keys are set.
+			if ( ! $this->gateway || ! $this->gateway->is_configured() ) {
+				return false;
+			}
+
+			if ( ! $this->gateway->payment_methods() ) {
 				return 'yes' === $this->enabled && $this->show_payment_methods;
 			}
 
