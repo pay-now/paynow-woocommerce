@@ -340,6 +340,16 @@ class Paynow_Gateway {
 	}
 
 	/**
+	 * Returns true when the API key and the signature key are set
+	 *
+	 * @return bool
+	 */
+	public function is_configured(): bool {
+
+		return null !== $this->client;
+	}
+
+	/**
 	 * @return string
 	 */
 	public function get_signature_key(): string {
@@ -494,6 +504,11 @@ class Paynow_Gateway {
 	 * @return array|null
 	 */
 	public function gdpr_notices( string $idempotency_key ): ?array {
+
+		// The checkout block renders payment fields even when the method is not available.
+		if ( ! $this->is_configured() ) {
+			return array();
+		}
 
 		$notices = array();
 		$locale  = $this->get_locale();
